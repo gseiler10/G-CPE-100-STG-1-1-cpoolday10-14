@@ -42,7 +42,7 @@ all:	lib cp clean cp2
 
 lib: $(SRC)
 	epiclang -c $(SRC)
-	ar crs libmy.a *.o
+	ar rc libmy.a *.o
 
 cp:
 	cp *.a ../
