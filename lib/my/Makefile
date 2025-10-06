@@ -36,19 +36,20 @@ SRC	=	my_putchar.c	\
 		my_strcat.c	\
 		my_strncat.c	\
 
-OBJ	=	$(SRC: .c=.o)
+OBJ    =    $(SRC:.c=.o)
 
-all:	lib cp clean cp2
+NAME    =    libmy.a
 
-lib: $(SRC)
+all:    $(NAME)
+
+$(NAME):    $(SRC)
 	epiclang -c $(SRC)
-	ar rc libmy.a *.o
-
-cp:
-	cp *.a ../
-
-cp2:
+    	ar rc $(NAME) $(OBJ)
+    	cp $(NAME) ../
 	cp my.h ../../include
 
 clean:
-	rm -f *.o
+    rm -f $(OBJ)
+
+fclean:    clean
+    rm -f $(NAME)
