@@ -44,8 +44,8 @@ all:    $(NAME)
 
 $(NAME):    $(SRC)
 	epiclang -c $(SRC)
-    	ar rc $(NAME) $(OBJ)
-    	cp $(NAME) ../
+	ar rc $(NAME) $(OBJ)
+	cp $(NAME) ../
 	cp my.h ../../include
 
 clean:
